@@ -1,24 +1,30 @@
-# README
+# 🔗 URL Shortener
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Um aplicativo de encurtamento de links desenvolvido em **Ruby on Rails**
 
-Things you may want to cover:
+---
 
-* Ruby version
+## ✨ Demonstração
 
-* System dependencies
+![Demonstração do projeto](public/tutorial.gif)
 
-* Configuration
+---
 
-* Database creation
+## 🚀 Funcionalidades
 
-* Database initialization
+- Criação de links encurtados automaticamente  
+- Redirecionamento seguro para URLs externas  
+- Sistema de login e logout (via Devise)  
+- Listagem de links criados pelo usuário  
+- Edição e exclusão de links  
 
-* How to run the test suite
+---
 
-* Services (job queues, cache servers, search engines, etc.)
+## 🛠️ Tecnologias Utilizadas
 
-* Deployment instructions
-
-* ...
+- **Ruby on Rails**
+- **Ruby**
+- **Tailwind CSS**
+- **Devise**
+- **Propshaft**
+- **PostgreSQL**
