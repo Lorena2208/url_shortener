@@ -1,0 +1,36 @@
+<h1 class="text-2xl font-bold mb-4">Meus Links Encurtados</h1>
+
+<%= link_to "Novo Link", new_short_url_path, class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mb-4 inline-block" %>
+
+<table class="w-full bg-white shadow rounded overflow-hidden">
+  <thead class="bg-gray-200">
+    <tr>
+      <th class="px-4 py-2 text-left">URL Original</th>
+      <th class="px-4 py-2 text-left">Encurtado</th>
+      <th class="px-4 py-2 text-left">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @short_urls.each do |su| %>
+      <tr class="border-t hover:bg-gray-50">
+        <td class="px-4 py-2"><%= truncate(su.original_url, length: 80) %></td>
+        <td class="px-4 py-2">
+          <%= link_to "#{request.base_url}/#{su.code}", short_path(su.code), target: "_blank", rel: "noopener", class: "text-blue-600 hover:underline" %>
+        </td>
+        <td class="px-4 py-2 space-x-2">
+          <%= link_to "Editar", edit_short_url_path(su), class: "bg-yellow-400 hover:bg-yellow-500 text-white px-2 py-1 rounded" %>
+          <%= button_to "Excluir",
+                  short_url_path(su),
+                  method: :delete,
+                  class: "bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded text-sm font-semibold transition duration-200",
+                  data: { turbo: false }, 
+                  onclick: "return confirm('Tem certeza que deseja excluir?');" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @short_urls.empty? %>
+  <p class="mt-4 text-gray-600">Você ainda não criou nenhum link.</p>
+<% end %>
